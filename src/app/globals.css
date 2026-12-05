@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --gts-obsidian: #17191C;
+  --gts-charcoal: #25272A;
+  --gts-gold: #B99A67;
+  --gts-gold-hover: #C8AD7E;
+  --gts-ivory: #F2EEE6;
+  --gts-sand: #D8CBB8;
+  --gts-stone: #77736D;
+  --gts-white: #FFFFFF;
+}
+
+@theme inline {
+  --color-obsidian: var(--gts-obsidian);
+  --color-charcoal: var(--gts-charcoal);
+  --color-gold: var(--gts-gold);
+  --color-gold-hover: var(--gts-gold-hover);
+  --color-ivory: var(--gts-ivory);
+  --color-sand: var(--gts-sand);
+  --color-stone: var(--gts-stone);
+  --color-pure-white: var(--gts-white);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--gts-obsidian);
+  color: var(--gts-obsidian);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Locale-specific typography rules — never mechanically mirror English tracking on Arabic */
+html[lang="en"] body {
+  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+}
+
+html[lang="en"] .font-editorial {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] .font-editorial {
+  font-family: var(--font-ibm-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] .micro-label {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.micro-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background-color: var(--gts-gold);
+  color: var(--gts-obsidian);
+}
+
+/* Architectural hairline utilities */
+.hairline-dark {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.hairline-light {
+  border-color: rgba(23, 25, 28, 0.12);
+}
+
+.hairline-gold {
+  border-color: rgba(185, 154, 103, 0.4);
+}
+
+/* Subtle architectural image zoom */
+.arch-image-zoom {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .arch-image-zoom {
+  transform: scale(1.045);
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 1px solid var(--gts-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .arch-image-zoom {
+    transition: none;
+  }
+}
