@@ -1,11 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { isValidLocale, Locale, localeHref } from "@/lib/i18n";
+import { isValidLocale, Locale, LOCALES, localeHref } from "@/lib/i18n";
 import { CATALOG_DATA } from "@/content/catalogData";
 import { SITE_COPY } from "@/content/uiCopy";
 import { ArchButton } from "@/components/ui/ArchButton";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((locale) =>
+    CATALOG_DATA[locale].articles.map((a) => ({
+      locale,
+      slug: a.slug,
+    }))
+  );
+}
 
 export default async function ArticleDetailPage({
   params,

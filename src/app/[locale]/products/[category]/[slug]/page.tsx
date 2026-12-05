@@ -1,8 +1,18 @@
 import { notFound } from "next/navigation";
-import { isValidLocale, Locale } from "@/lib/i18n";
+import { isValidLocale, Locale, LOCALES } from "@/lib/i18n";
 import { CATALOG_DATA } from "@/content/catalogData";
 import { ProductDetailClient } from "@/components/products/ProductDetailClient";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((locale) =>
+    CATALOG_DATA[locale].products.map((p) => ({
+      locale,
+      category: p.category,
+      slug: p.slug,
+    }))
+  );
+}
 
 export default async function ProductDetailPage({
   params,

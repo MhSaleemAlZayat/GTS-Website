@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { isValidLocale, Locale, localeHref } from "@/lib/i18n";
+import { isValidLocale, Locale, LOCALES, localeHref } from "@/lib/i18n";
 import { CATALOG_DATA } from "@/content/catalogData";
 import { SITE_COPY } from "@/content/uiCopy";
 import { SampleNotice } from "@/components/ui/ArchIcons";
 import { BeforeAfterSlider } from "@/components/projects/BeforeAfterSlider";
 import { ProjectGalleryClient } from "@/components/projects/ProjectGalleryClient";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((locale) =>
+    CATALOG_DATA[locale].projects.map((p) => ({
+      locale,
+      slug: p.slug,
+    }))
+  );
+}
 
 export default async function ProjectCaseStudyPage({
   params,
