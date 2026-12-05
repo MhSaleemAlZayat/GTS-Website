@@ -1,4 +1,5 @@
 import { Locale } from "@/lib/i18n";
+import { assetPath } from "@/lib/assets";
 import {
   ArticleItem,
   CatalogueSpread,
@@ -15,7 +16,7 @@ interface CatalogBundle {
   catalogueSpreads: CatalogueSpread[];
 }
 
-export const CATALOG_DATA: Record<Locale, CatalogBundle> = {
+const RAW_CATALOG_DATA: Record<Locale, CatalogBundle> = {
   en: {
     categories: [
       {
@@ -1014,4 +1015,38 @@ export const CATALOG_DATA: Record<Locale, CatalogBundle> = {
       },
     ],
   },
+};
+
+function withBasePath(bundle: CatalogBundle): CatalogBundle {
+  return {
+    categories: bundle.categories.map((c) => ({
+      ...c,
+      image: assetPath(c.image),
+    })),
+    products: bundle.products.map((p) => ({
+      ...p,
+      heroImage: assetPath(p.heroImage),
+      gallery: p.gallery.map(assetPath),
+    })),
+    projects: bundle.projects.map((p) => ({
+      ...p,
+      coverImage: assetPath(p.coverImage),
+      beforeImage: assetPath(p.beforeImage),
+      afterImage: assetPath(p.afterImage),
+      gallery: p.gallery.map(assetPath),
+    })),
+    articles: bundle.articles.map((a) => ({
+      ...a,
+      image: assetPath(a.image),
+    })),
+    catalogueSpreads: bundle.catalogueSpreads.map((s) => ({
+      ...s,
+      image: assetPath(s.image),
+    })),
+  };
+}
+
+export const CATALOG_DATA: Record<Locale, CatalogBundle> = {
+  en: withBasePath(RAW_CATALOG_DATA.en),
+  ar: withBasePath(RAW_CATALOG_DATA.ar),
 };

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowLeft, ArrowUpRight, ArrowUpLeft, Download } from "lucide-react";
 import { isValidLocale, Locale, localeHref } from "@/lib/i18n";
+import { assetPath } from "@/lib/assets";
 import { SITE_COPY } from "@/content/uiCopy";
 import { CATALOG_DATA } from "@/content/catalogData";
 import { ArchButton } from "@/components/ui/ArchButton";
@@ -26,7 +27,7 @@ export default async function HomePage({
       {/* SECTION 2 — CINEMATIC HERO */}
       <section className="relative min-h-[94svh] flex items-end bg-[#17191C] text-white overflow-hidden">
         <img
-          src="/images/hero-interior.jpg"
+          src={assetPath("/images/hero-interior.jpg")}
           alt={
             isRtl
               ? "تصميم داخلي معماري فاخر بسقف منحوت وإضاءة مدمجة"
@@ -73,7 +74,7 @@ export default async function HomePage({
             <Reveal className="lg:col-span-6">
               <div className="relative overflow-hidden bg-[#25272A] aspect-[4/5]">
                 <img
-                  src="/images/about-architecture.jpg"
+                  src={assetPath("/images/about-architecture.jpg")}
                   alt={
                     isRtl
                       ? "تفاصيل معمارية لالتقاء السقف المنحوت والجدار الحجري"
@@ -385,7 +386,7 @@ export default async function HomePage({
             <Reveal className="lg:col-span-6">
               <div className="relative overflow-hidden bg-[#17191C] border border-white/10 aspect-[4/3]">
                 <img
-                  src="/images/catalogue-mockup.jpg"
+                  src={assetPath("/images/catalogue-mockup.jpg")}
                   alt={
                     isRtl
                       ? "غلاف كتالوج GTS المعماري"

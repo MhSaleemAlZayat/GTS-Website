@@ -1,4 +1,5 @@
 import { isValidLocale, Locale, localeHref } from "@/lib/i18n";
+import { assetPath } from "@/lib/assets";
 import { SITE_COPY } from "@/content/uiCopy";
 import { ArchIcon } from "@/components/ui/ArchIcons";
 import { ArchButton } from "@/components/ui/ArchButton";
@@ -19,7 +20,7 @@ export default async function AboutPage({
       {/* Dark Architectural Hero */}
       <section className="relative bg-[#17191C] text-white pt-40 pb-24 overflow-hidden">
         <img
-          src="/images/about-architecture.jpg"
+          src={assetPath("/images/about-architecture.jpg")}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover opacity-25"
@@ -66,7 +67,7 @@ export default async function AboutPage({
           <div className="lg:col-span-6">
             <div className="overflow-hidden bg-[#17191C] aspect-[4/5]">
               <img
-                src="/images/about-architecture.jpg"
+                src={assetPath("/images/about-architecture.jpg")}
                 alt={page.title}
                 className="w-full h-full object-cover"
               />

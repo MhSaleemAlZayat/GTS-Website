@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Download, Check } from "lucide-react";
 import { Locale, localeHref } from "@/lib/i18n";
+import { assetPath } from "@/lib/assets";
 import { CatalogueSpread } from "@/content/types";
 import { SITE_COPY } from "@/content/uiCopy";
 import { ArchButton } from "@/components/ui/ArchButton";
@@ -82,7 +83,7 @@ export function InteractiveCatalogueClient({
           <div className="lg:col-span-6">
             <div className="overflow-hidden border border-white/10 bg-[#25272A] aspect-[4/3]">
               <img
-                src="/images/catalogue-mockup.jpg"
+                src={assetPath("/images/catalogue-mockup.jpg")}
                 alt={copy.title}
                 className="w-full h-full object-cover"
               />

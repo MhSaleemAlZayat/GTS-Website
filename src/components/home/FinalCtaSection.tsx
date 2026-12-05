@@ -1,4 +1,5 @@
 import { Locale, localeHref } from "@/lib/i18n";
+import { assetPath } from "@/lib/assets";
 import { SITE_COPY } from "@/content/uiCopy";
 import { ArchButton } from "@/components/ui/ArchButton";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,7 +10,7 @@ export function FinalCtaSection({ locale }: { locale: Locale }) {
   return (
     <section className="relative overflow-hidden bg-[#17191C] text-white py-28 sm:py-36">
       <img
-        src="/images/hero-interior.jpg"
+        src={assetPath("/images/hero-interior.jpg")}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover opacity-20 scale-105"
