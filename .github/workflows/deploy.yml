@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - create_website_plan
+      - Premium-Architectural-Design
+      - main
   workflow_dispatch:
 
 permissions:
@@ -26,27 +28,42 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Configure GitHub Pages
+        id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build static site
-        run: npm run build
+      - name: Install & Build Luxury-Editorial
+        working-directory: ./Luxury-Editorial
         env:
           GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: /GTS-Website
+          NEXT_PUBLIC_BASE_PATH: /GTS-Website/Luxury-Editorial
+        run: |
+          npm ci
+          npm run build
 
-      - name: Ensure .nojekyll exists
-        run: touch ./out/.nojekyll
+      - name: Install & Build Premium-Architectural
+        working-directory: ./Premium-Architectural
+        env:
+          GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: /GTS-Website/Premium-Architectural
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble GitHub Pages portal and sub-projects
+        run: |
+          rm -rf ./dist
+          mkdir -p ./dist/Luxury-Editorial ./dist/Premium-Architectural
+          cp ./index.html ./dist/index.html
+          cp -r ./Luxury-Editorial/out/. ./dist/Luxury-Editorial/
+          cp -r ./Premium-Architectural/out/. ./dist/Premium-Architectural/
+          touch ./dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./out
+          path: ./dist
 
   deploy:
     environment:

@@ -1,5 +1,5 @@
 # Dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -12,8 +12,9 @@
 /coverage
 
 # Next.js
-/.next/
-/out/
+.next/
+out/
+dist/
 
 # Production
 /build
