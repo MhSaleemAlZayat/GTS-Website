@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --pa-charcoal: #25272A;
+  --pa-deep-charcoal: #20252B;
+  --pa-gold: #B99A67;
+  --pa-gold-hover: #A68755;
+  --pa-beige: #D8CBB8;
+  --pa-ivory: #F7F5F0;
+  --pa-white: #FFFFFF;
+  --pa-stone: #77736D;
+  --pa-border: #E5E1D9;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--pa-ivory);
+  color: var(--pa-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="en"] body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] .font-heading {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] .font-heading {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] .arch-label {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.arch-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background-color: var(--pa-gold);
+  color: var(--pa-white);
+}
+
+.pa-img-hover {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .pa-img-hover {
+  transform: scale(1.035);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pa-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pa-img-hover {
+    transition: none;
+  }
+}
