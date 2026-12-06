@@ -33,32 +33,18 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Install & Build Luxury-Editorial
-        working-directory: ./Luxury-Editorial
-        env:
-          GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: /GTS-Website/Luxury-Editorial
-        run: |
-          npm ci
-          npm run build
-
-      - name: Install & Build Premium-Architectural
+      - name: Install dependencies for Premium-Architectural
         working-directory: ./Premium-Architectural
-        env:
-          GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: /GTS-Website/Premium-Architectural
-        run: |
-          npm ci
-          npm run build
+        run: npm ci
 
-      - name: Assemble GitHub Pages portal and sub-projects
-        run: |
-          rm -rf ./dist
-          mkdir -p ./dist/Luxury-Editorial ./dist/Premium-Architectural
-          cp ./index.html ./dist/index.html
-          cp -r ./Luxury-Editorial/out/. ./dist/Luxury-Editorial/
-          cp -r ./Premium-Architectural/out/. ./dist/Premium-Architectural/
-          touch ./dist/.nojekyll
+      - name: Install dependencies for Luxury-Editorial
+        working-directory: ./Luxury-Editorial
+        run: npm ci
+
+      - name: Build landing page and both Next.js projects
+        env:
+          ROOT_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
